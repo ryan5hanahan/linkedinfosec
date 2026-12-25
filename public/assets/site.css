@@ -233,6 +233,7 @@ nav a:hover, .footer-domain:hover { text-decoration: underline; text-underline-o
 /* Footer */
 .footer-inner { min-height: 5.35rem; gap: 1.4rem; }
 .footer-inner .wordmark { margin-right: auto; }
+.footer-domain svg { width: 1em; height: 1em; vertical-align: -.14em; margin-right: .15em; }
 .footer-domain { color: var(--evergreen); font: 500 .84rem var(--mono); text-decoration: none; }
 
 /* Error page */
