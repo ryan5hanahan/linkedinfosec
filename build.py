@@ -61,6 +61,7 @@ PAGE = """<!doctype html>
         <img src="/assets/cascade-evergreen.png" width="30" height="17" alt="" loading="lazy">
         <span>{name}</span>
       </a>
+      <a class="footer-domain" href="https://github.com/ryan5hanahan" rel="me noopener">GitHub</a>
       <a class="footer-domain" href="/">linkedinfosec.com</a>
     </div>
   </footer>
@@ -181,7 +182,7 @@ def main():
     (OUT / "feed.xml").write_text(feed(posts))
 
     home = HOME.read_text()
-    new = re.sub(r"(<!-- latest-posts -->\n).*?(\s*<!-- /latest-posts -->)",
+    new = re.sub(r"(<!-- latest-posts -->\n).*?([ \t]*<!-- /latest-posts -->)",
                  lambda m: m.group(1) + items(posts[:3]) + m.group(2), home, flags=re.S)
     if new == home and "<!-- latest-posts -->" not in home:
         raise SystemExit("public/index.html: missing latest-posts markers")
