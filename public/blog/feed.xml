@@ -6,7 +6,44 @@
 <description>Writing from Ryan Shanahan on security leadership for lean organizations.</description>
 <language>en-us</language>
 <atom:link href="https://www.linkedinfosec.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Sat, 28 Nov 2026 01:13:33 +0000</lastBuildDate>
+<lastBuildDate>Fri, 25 Dec 2026 01:45:07 +0000</lastBuildDate>
+<item>
+<title>Crosscut Linux: a security workstation built on Fedora</title>
+<link>https://www.linkedinfosec.com/blog/crosscut-linux/</link>
+<guid isPermaLink="true">https://www.linkedinfosec.com/blog/crosscut-linux/</guid>
+<pubDate>Thu, 24 Dec 2026 16:00:00 +0000</pubDate>
+<description>I&#x27;ve published the source for Crosscut Linux, a Fedora-based security workstation. A reviewed catalog of 919 tools, a reproducible build, and an appliance that boots with zero network listeners. Here&#x27;s what&#x27;s in it and what isn&#x27;t finished yet.</description>
+<content:encoded><![CDATA[<p>I've published the source for <a href="https://github.com/ryan5hanahan/Crosscut">Crosscut</a>, a security workstation distribution built on Fedora 45. It covers the same ground as Kali, built the Fedora way: RPM packages, dnf, systemd, and a build you can reproduce from a clean clone.</p>
+<p>This is an early release from a solo maintainer. The repository is public under the MIT license. There are no prebuilt images to download yet, so today you build it yourself. I'd rather say that up front than have you go looking for an ISO.</p>
+<h2>Why build another one</h2>
+<p>I love Debian. But I've become used to working with RHEL products, and Fedora is a solid basis for a desktop. I wanted a security distribution along the lines of Kali, Slingshot, or Parrot, with an RPM ecosystem underneath it. Maybe that's petty. Maybe it's picky.</p>
+<p>I also wanted greater control over my tools, and I wanted to be able to reproduce the whole thing at will. And I wanted to include some labs and tools that aren't as common in other distributions.</p>
+<h2>What's in the repository</h2>
+<p><strong>A reviewed tool catalog.</strong> One file, <code>tools.tsv</code>, lists 919 tools. It is generated from pinned copies of the Kali, Parrot, ProjectDiscovery, SANS, and Fedora Security Lab tool lists, and the build fails if any entry is inconsistent. Each tool is either shipped from Fedora's own packages, built from source, fetched with consent because its license forbids redistribution, or deliberately skipped. About 390 are installed in the appliance today.</p>
+<p><strong>Packages.</strong> Seven configuration and branding RPMs, plus 84 tools built from source so far, built natively for both aarch64 and x86_64.</p>
+<p><strong>Image builders.</strong> Scripts that produce an aarch64 Xfce disk appliance for UTM or QEMU, and an x86_64 live ISO.</p>
+<p><strong>Three small tools that ship in the image:</strong></p>
+<ul>
+<li><code>crosscut-extras</code> installs licensed tools such as Burp Suite, Nessus, and Maltego on request. It shows you the vendor and license, asks for typed consent, and verifies a pinned checksum or signing key before anything runs. If verification fails, it stops.</li>
+<li><code>crosscut-lab</code> starts a deliberately vulnerable practice target, OWASP Juice Shop or DVWA, in a rootless container.</li>
+<li><code>crosscut-stack</code> stands up Timesketch, Wazuh, or Elastic on demand for incident response work, and tears it down when you're finished.</li>
+</ul>
+<h2>Quiet by default</h2>
+<p>The booted appliance has zero listeners on any non-loopback interface. SSH is off. The firewall drops inbound traffic by default. About 45 server daemons that arrive as dependencies of the tools are masked, so they stay installed but cannot start until you ask for them.</p>
+<p>Masking turned out to matter. Disabling those services was not enough, because packages ship their own defaults and some of them won. I found that out by booting the image and watching an IPsec daemon come up listening anyway.</p>
+<p>Crash reporting, usage counting, connectivity pings, and browser telemetry are turned off as well. A security workstation should not phone home.</p>
+<h2>What isn't done</h2>
+<ul>
+<li><strong>SELinux is off in the appliance.</strong> The build environment I have can't label the filesystem, and an unlabeled image won't boot enforcing. Fixing this needs a different builder. It is the largest gap and the first thing I'd want closed before recommending this for sensitive work.</li>
+<li><strong>No signed releases.</strong> Packages and images from a local build are unsigned. Signing comes with the first proper release.</li>
+<li><strong>The long tail.</strong> Roughly 450 catalogued tools still need packaging.</li>
+<li><strong>The live ISO</strong> needs its network posture re-verified after the next rebuild.</li>
+</ul>
+<p>The <a href="https://github.com/ryan5hanahan/Crosscut#readme">README</a> goes through each design decision and the reason behind it, including the ones that only became clear after something failed to boot.</p>
+<h2>If you want to try it</h2>
+<p>You need an Apple Silicon Mac with podman, or an Intel machine with Docker, and some patience for the first build. The quick start is in the repository. The default login is <code>crosscut</code> / <code>crosscut</code>. Change it on first boot.</p>
+<p>Issues and corrections are welcome on <a href="https://github.com/ryan5hanahan/Crosscut/issues">GitHub</a>.</p>]]></content:encoded>
+</item>
 <item>
 <title>What this site is for</title>
 <link>https://www.linkedinfosec.com/blog/what-this-site-is-for/</link>
